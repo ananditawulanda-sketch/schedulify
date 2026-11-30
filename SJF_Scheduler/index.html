@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedulify — SJF CPU Scheduler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Schedulify home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Schedulify<small>CPU SCHEDULER LAB</small></span>
+      </a>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span>Ringkasan</button>
+        <button class="nav-link" data-page="simulator"><span class="nav-icon">◫</span>Simulator SJF <span class="nav-tag">LAB</span></button>
+        <button class="nav-link" data-page="guide"><span class="nav-icon">ⓘ</span>Panduan</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <div class="tip-icon">✦</div>
+          <strong>Belajar jadi mudah</strong>
+          <p>Uji proses, amati Gantt Chart, dan pahami hasil penjadwalan.</p>
+          <button data-goto="simulator">Mulai simulasi <span>→</span></button>
+        </div>
+        <div class="sidebar-footer"><span class="status-dot"></span> SJF Learning Environment </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbPage">Ringkasan</b></div>
+        <div class="top-actions">
+          <span class="top-date" id="todayLabel"></span>
+          <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema"><span id="themeIcon">☼</span><span id="themeText">Mode terang</span></button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> INTERACTIVE LEARNING TOOL</div>
+            <h1>Atur proses.<br><em>Pahami</em> penjadwalan.</h1>
+            <p>Pelajari algoritma Shortest Job First melalui simulasi interaktif. Masukkan proses, jalankan penjadwalan, lalu lihat bagaimana CPU menentukan urutannya.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="simulator">Buka Simulator <span>↗</span></button>
+              <button class="btn btn-quiet" data-goto="guide">Pelajari konsep <span>→</span></button>
+            </div>
+            <div class="hero-meta"><span>●</span> Mendukung Non-Preemptive & Preemptive (SRTF)</div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="core-card">
+              <div class="core-top"><span>CPU QUEUE</span><span class="live-dot">LIVE</span></div>
+              <div class="mini-process selected"><b>P2</b><span class="mini-line"></span><strong>3 ms</strong></div>
+              <div class="mini-process"><b>P1</b><span class="mini-line line-long"></span><strong>6 ms</strong></div>
+              <div class="mini-process"><b>P3</b><span class="mini-line line-short"></span><strong>8 ms</strong></div>
+              <div class="core-bottom"><span>SHORTEST JOB FIRST</span><span>↗</span></div>
+            </div>
+            <div class="floating-chip chip-a">AT <b>0</b></div>
+            <div class="floating-chip chip-b">BT <b>3</b></div>
+            <div class="floating-chip chip-c">CPU <b>ON</b></div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">MULAI DARI SINI</div><h2>Kenali ruang kerjanya</h2></div><span class="section-note">Tiga langkah sederhana</span></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-number">01</div><div class="feature-icon purple">⌘</div><h3>Masukkan proses</h3><p>Tentukan jumlah proses, Arrival Time (AT), dan Burst Time (BT) sesuai soal.</p><span class="feature-arrow">↗</span></article>
+          <article class="feature-card"><div class="feature-number">02</div><div class="feature-icon cyan">◷</div><h3>Jalankan algoritma</h3><p>Pilih jenis SJF dan amati proses yang dipilih CPU pada setiap waktu.</p><span class="feature-arrow">↗</span></article>
+          <article class="feature-card"><div class="feature-number">03</div><div class="feature-icon orange">▥</div><h3>Analisis hasil</h3><p>Pelajari Gantt Chart, tabel perhitungan, serta nilai rata-rata waktu.</p><span class="feature-arrow">↗</span></article>
+        </div>
+
+        <div class="bottom-banner"><div><span class="banner-kicker">QUICK NOTE</span><h3>Tujuan utama SJF adalah memilih proses dengan waktu eksekusi terpendek.</h3><p>Namun, proses yang lebih lama dapat mengalami waktu tunggu lebih besar.</p></div><div class="banner-symbol">SJF<span>↗</span></div></div>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> SIMULATION WORKSPACE</div><h1>Simulator <em>SJF</em></h1><p>Atur data proses dan lihat hasil penjadwalan secara langsung.</p></div>
+          <div class="heading-pill"><span class="status-dot"></span> READY TO SIMULATE</div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-main">
+            <div class="panel input-panel">
+              <div class="panel-heading"><div><span class="step-label">STEP 01</span><h2>Data proses</h2><p>Masukkan Arrival Time dan Burst Time setiap proses.</p></div><span class="panel-icon">⌗</span></div>
+              <div class="input-toolbar">
+                <label class="field-label">Jumlah proses <input type="number" id="processCount" min="1" max="20" value="4"></label>
+                <div class="toolbar-actions"><button class="btn btn-small btn-outline" id="addProcess">＋ Tambah</button><button class="btn btn-small btn-ghost" id="resetData">Reset</button></div>
+              </div>
+              <div class="process-table-wrap">
+                <table class="process-input-table">
+                  <thead><tr><th>PROSES</th><th>ARRIVAL TIME <small>AT</small></th><th>BURST TIME <small>BT</small></th><th></th></tr></thead>
+                  <tbody id="processRows"></tbody>
+                </table>
+              </div>
+              <div class="input-foot"><span>ⓘ AT dan BT menggunakan satuan waktu yang sama.</span><button class="text-button" id="loadExample">Muat contoh data ↗</button></div>
+            </div>
+
+            <div class="panel algorithm-panel">
+              <div class="panel-heading"><div><span class="step-label">STEP 02</span><h2>Pilih algoritma</h2><p>Tentukan cara CPU memilih dan menjalankan proses.</p></div><span class="panel-icon">⌘</span></div>
+              <div class="algorithm-options">
+                <label class="algorithm-option selected" id="nonPreemptiveCard"><input type="radio" name="algorithm" value="non" checked><span class="radio-custom"></span><span class="algo-content"><b>SJF Non-Preemptive</b><small>Proses berjalan sampai selesai setelah dipilih.</small></span><span class="algo-badge">BASIC</span></label>
+                <label class="algorithm-option" id="preemptiveCard"><input type="radio" name="algorithm" value="pre"><span class="radio-custom"></span><span class="algo-content"><b>SJF Preemptive (SRTF)</b><small>Proses dapat diganti jika ada sisa waktu lebih pendek.</small></span><span class="algo-badge">ADVANCED</span></label>
+              </div>
+              <button class="btn btn-primary run-button" id="runSimulation"><span>▶</span> Jalankan simulasi</button>
+              <p class="validation-message" id="validationMessage"></p>
+            </div>
+
+            <div class="results-area" id="resultsArea">
+              <div class="result-heading"><div><span class="step-label">STEP 03</span><h2>Hasil simulasi</h2><p>Visualisasi urutan eksekusi dan perhitungan setiap proses.</p></div><button class="btn btn-small btn-outline" id="printResults">⤓ Cetak hasil</button></div>
+              <div class="metric-grid">
+                <div class="metric-card"><span>AVERAGE WAITING TIME</span><strong id="avgWT">—</strong><small>Rata-rata waktu tunggu</small><i>◷</i></div>
+                <div class="metric-card"><span>AVERAGE TURNAROUND TIME</span><strong id="avgTAT">—</strong><small>Rata-rata waktu penyelesaian</small><i>↗</i></div>
+                <div class="metric-card"><span>AVERAGE RESPONSE TIME</span><strong id="avgRT">—</strong><small>Rata-rata waktu respons</small><i>⌁</i></div>
+              </div>
+              <div class="panel gantt-panel"><div class="panel-heading compact"><div><h2>Gantt Chart</h2><p>Urutan penggunaan CPU berdasarkan waktu.</p></div><span class="chart-legend"><i></i> Eksekusi CPU</span></div><div class="gantt-scroll"><div id="ganttChart" class="gantt-chart"></div></div><div id="ganttTicks" class="gantt-ticks"></div></div>
+              <div class="panel"><div class="panel-heading compact"><div><h2>Tabel perhitungan</h2><p>Rincian waktu mulai hingga proses selesai.</p></div><span class="table-count" id="tableCount">0 PROSES</span></div><div class="process-table-wrap"><table class="result-table"><thead><tr><th>PROSES</th><th>AT</th><th>BT</th><th>ST</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr></thead><tbody id="resultRows"></tbody></table></div><div class="formula-note"><b>Rumus:</b> TAT = CT − AT &nbsp; · &nbsp; WT = TAT − BT &nbsp; · &nbsp; RT = ST − AT</div></div>
+              <div class="charts-grid">
+                <div class="panel chart-panel"><div class="panel-heading compact"><div><h2>Waiting Time</h2><p>Waktu tunggu tiap proses.</p></div></div><div id="waitingChart" class="bar-chart"></div></div>
+                <div class="panel chart-panel"><div class="panel-heading compact"><div><h2>Turnaround Time</h2><p>Total waktu tiap proses di sistem.</p></div></div><div id="turnaroundChart" class="bar-chart"></div></div>
+              </div>
+              <div class="panel insight-panel"><div class="insight-icon">✦</div><div><span class="step-label">SIMULATION INSIGHT</span><h3 id="insightTitle">Analisis simulasi</h3><p id="insightText"></p></div></div>
+            </div>
+          </div>
+
+          <aside class="sim-aside">
+            <div class="panel aside-card"><span class="aside-label">ALGORITHM SNAPSHOT</span><div class="aside-graphic"><div class="cpu-chip">CPU</div><div class="cpu-line"></div><div class="queue-chip">QUEUE</div></div><h3>Shortest Job First</h3><p>CPU memilih proses dengan Burst Time paling kecil dari proses yang sudah tiba dan siap dieksekusi.</p><div class="aside-divider"></div><div class="aside-stat"><span>Strategi</span><b>Shortest first</b></div><div class="aside-stat"><span>Input</span><b>AT & BT</b></div><div class="aside-stat"><span>Output</span><b>WT, TAT, RT</b></div></div>
+            <div class="panel formula-card"><span class="aside-label">FORMULA REMINDER</span><div class="formula-item"><b>Completion Time</b><code>CT = waktu selesai</code></div><div class="formula-item"><b>Turnaround Time</b><code>TAT = CT − AT</code></div><div class="formula-item"><b>Waiting Time</b><code>WT = TAT − BT</code></div><div class="formula-item"><b>Response Time</b><code>RT = ST − AT</code></div></div>
+            <div class="aside-help"><span>Butuh bantuan?</span><button data-goto="guide">Baca panduan SJF →</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-guide">
+        <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> LEARNING CENTER</div><h1>Panduan <em>SJF</em></h1><p>Pahami konsep dan rumus sebelum membaca hasil simulasi.</p></div><div class="heading-pill">LEARN AT YOUR PACE</div></div>
+        <div class="guide-intro"><div><span class="step-label">CPU SCHEDULING</span><h2>Apa itu Shortest Job First?</h2><p>Shortest Job First (SJF) adalah algoritma penjadwalan CPU yang memilih proses dengan waktu eksekusi atau Burst Time paling kecil di antara proses yang sudah berada dalam antrean siap.</p></div><div class="guide-stamp">S<span>JF</span></div></div>
+        <div class="guide-grid">
+          <article class="panel guide-card"><div class="guide-card-icon purple">01</div><h3>Non-Preemptive</h3><p>Ketika sebuah proses mulai dijalankan, CPU akan menyelesaikannya terlebih dahulu. Proses yang baru tiba tidak akan menghentikan proses yang sedang berjalan.</p><div class="guide-example"><span>ILUSTRASI</span><div><b>P1</b><i></i><b>P1 selesai</b></div></div></article>
+          <article class="panel guide-card"><div class="guide-card-icon cyan">02</div><h3>Preemptive (SRTF)</h3><p>Shortest Remaining Time First memilih proses dengan sisa Burst Time paling kecil. Proses yang sedang berjalan dapat dihentikan sementara jika proses baru memiliki sisa waktu lebih pendek.</p><div class="guide-example"><span>ILUSTRASI</span><div><b>P1</b><i class="split-line"></i><b>P2 masuk</b></div></div></article>
+        </div>
+        <div class="panel guide-formulas"><div class="panel-heading compact"><div><h2>Rumus perhitungan</h2><p>Gunakan rumus berikut untuk memeriksa hasil simulasi.</p></div></div><div class="formula-grid"><div><span>01 / TURNAROUND TIME</span><strong>TAT = CT − AT</strong><p>Selisih waktu proses selesai dengan waktu kedatangan.</p></div><div><span>02 / WAITING TIME</span><strong>WT = TAT − BT</strong><p>Total waktu proses menunggu di antrean ready.</p></div><div><span>03 / RESPONSE TIME</span><strong>RT = ST − AT</strong><p>Waktu dari proses tiba hingga pertama kali dijalankan.</p></div><div><span>04 / AVERAGE</span><strong>Σ nilai ÷ n</strong><p>Jumlah seluruh nilai dibagi dengan banyak proses.</p></div></div></div>
+        <div class="panel guide-warning"><span>!</span><div><b>Hal yang perlu diingat</b><p>Jika belum ada proses yang tiba, CPU berada dalam keadaan idle. SJF dapat menghasilkan rata-rata waktu tunggu rendah, tetapi proses dengan Burst Time panjang berisiko menunggu lebih lama.</p></div></div>
+        <button class="btn btn-primary" data-goto="simulator">Coba simulasi sekarang <span>↗</span></button>
+      </section>
+
+      <footer class="main-footer"><span>Schedulify <b>·</b> SJF CPU Scheduler kelompok 4</span><span>Built for learning <b>✦</b></span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
